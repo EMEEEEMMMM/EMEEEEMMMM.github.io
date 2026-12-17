@@ -64,6 +64,15 @@
         {{ end }}
         <li class="menu-bottom-section">
             <ol class="menu">
+                {{ if site.Params.community.apiURL }}
+                    <li id="reader-nav" hidden>
+                        <button type="button" id="reader-account" aria-haspopup="dialog">
+                            {{ partial "helper/icon" "sign-in" }}
+                            {{ partial "helper/icon" "user" }}
+                            <span>Sign in</span>
+                        </button>
+                    </li>
+                {{ end }}
                 {{- $currentLanguageCode := .Language.Lang -}}
                 {{ if hugo.IsMultilingual }}
                     <li id="i18n-switch">  

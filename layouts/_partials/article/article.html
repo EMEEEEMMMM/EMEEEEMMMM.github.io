@@ -19,6 +19,20 @@
 
     {{ partial "article/components/content" . }}
 
+    {{ if partial "community/post" . }}
+        <div id="post-actions" class="community-ui" hidden>
+            <button type="button" id="post-like" class="community-button" aria-pressed="false" aria-label="Like this article">
+                {{ partial "helper/icon" "heart" }}<span data-label>Like</span> <span id="post-likes"></span>
+            </button>
+            {{ if partial "community/comments-open" . }}
+                <a class="community-link" href="{{ .RelPermalink }}#comments">
+                    <span aria-hidden="true">{{ partial "helper/icon" "messages" }}</span> Comments
+                </a>
+            {{ end }}
+            <span id="like-message" class="community-note" role="status"></span>
+        </div>
+    {{ end }}
+
     {{ partial "article/components/footer" . }}
 
     {{ if or .Params.math .Site.Params.article.math }}

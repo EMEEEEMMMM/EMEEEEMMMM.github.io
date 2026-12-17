@@ -7,6 +7,13 @@
         {{ end }}
         {{ now.Format "2006" }} {{ default .Site.Title .Site.Copyright }}
     </section>
+    {{ if site.Params.community.apiURL }}
+        <div class="site-stats" data-site-stats>
+            <span>{{ partial "helper/icon" "eye" }}<span data-count="views">– total views</span></span>
+            <span title="Estimated unique visitors, counted once per browser">{{ partial "helper/icon" "readers" }}<span data-count="readers">– visitors</span></span>
+        </div>
+        <div id="community-offline" hidden>Stats unavailable. <button type="button">Retry</button></div>
+    {{ end }}
     
     <section class="powerby">
         {{ with .Site.Params.footer.customText }}

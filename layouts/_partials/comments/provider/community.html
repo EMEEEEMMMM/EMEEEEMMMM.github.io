@@ -1,0 +1,29 @@
+<section id="comments" class="discussion community-ui" aria-labelledby="discussion-title">
+    <header class="community-row">
+        <h2 id="discussion-title">Comments <span id="discussion-count"></span></h2>
+        <button type="button" id="comment-account" class="community-link" aria-haspopup="dialog" hidden></button>
+    </header>
+    <div id="comment-guest" class="community-actions" hidden>
+        <button type="button" id="comment-signin" class="community-button is-primary" aria-haspopup="dialog">Sign in to comment</button>
+        <button type="button" id="comment-signup" class="community-link">Create account</button>
+    </div>
+    <form id="comment-form" hidden novalidate>
+        <div class="community-row">
+            <label for="comment-body">Write a comment</label>
+            <button type="button" class="community-link" id="cancel-reply" hidden>Cancel reply</button>
+        </div>
+        <textarea id="comment-body" maxlength="2000" rows="4" placeholder="Add to the discussion…"
+            aria-describedby="comment-error comment-limit" required></textarea>
+        <p id="comment-error" class="community-error" role="alert"></p>
+        <div class="community-row">
+            <span class="community-note" id="comment-limit">0 / 2,000</span>
+            <button class="community-button is-primary" type="submit">Post comment</button>
+        </div>
+    </form>
+    <p id="comment-message" class="community-note" role="status"></p>
+    <noscript>Enable JavaScript to read and post comments.</noscript>
+    <p id="thread-status" class="community-note" role="status"></p>
+    <div id="comment-list"></div>
+    <button type="button" id="more-comments" class="community-link" hidden>Show older comments</button>
+    <button type="button" id="retry-comments" class="community-link" hidden>Retry</button>
+</section>

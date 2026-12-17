@@ -1,0 +1,16 @@
+{{- $api := strings.TrimSuffix "/" site.Params.community.apiURL -}}
+{{- if $api -}}
+    {{- if not (findRE `^https://[a-zA-Z0-9.-]+(:[0-9]+)?$|^http://(localhost|127\.0\.0\.1):[0-9]+$` $api) -}}
+        {{- errorf "community.apiURL must be the HTTPS origin of the Worker (or HTTP on localhost)" -}}
+    {{- end -}}
+    {{- if .IsHome }}{{ partialCached "community/catalog" . }}{{ end -}}
+    {{- partialCached "community/dialogs" . -}}
+    {{- $opts := dict "minify" hugo.IsProduction "targetPath" "js/community.js" -}}
+    {{- $script := resources.Get "ts/community/index.ts" | js.Build $opts | fingerprint -}}
+    {{- $login := resources.Get "ts/community/auth.ts" | js.Build (dict "format" "esm" "targetPath" "js/community-auth.js" "minify" hugo.IsProduction) | fingerprint -}}
+    <script id="community" src="{{ $script.RelPermalink }}" defer
+        data-api="{{ $api }}" data-auth-src="{{ $login.RelPermalink }}"
+        data-post="{{ partial "community/post" . }}" data-track="{{ and (ne .Kind "404") (not .Draft) }}"
+        data-analytics-consent="{{ and site.Params.cookies.enabled site.Params.cookies.categories.analytics }}"
+        data-functional-consent="{{ and site.Params.cookies.enabled site.Params.cookies.categories.functional }}"></script>
+{{- end -}}

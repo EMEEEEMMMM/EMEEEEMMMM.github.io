@@ -1,4 +1,4 @@
-{{ if .Site.Params.comments.enabled }}
+{{ if and .Site.Params.comments.enabled (or (ne .Site.Params.comments.provider "community") (partial "community/post" .)) }}
     {{- $needsConsent := and .Site.Params.cookies.enabled .Site.Params.cookies.categories.functional -}}
     {{- if $needsConsent -}}
         {{/* Consent-gated comments - show placeholder until functional consent */}}

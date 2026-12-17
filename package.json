@@ -1,0 +1,34 @@
+{
+  "name": "myblog-community",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.19.0"
+  },
+  "scripts": {
+    "predev": "npm run db:local",
+    "dev": "node community/dev.mjs",
+    "demo": "node community/tests/browser.mjs --demo",
+    "check": "tsc -p community/tsconfig.json && tsc -p community/tsconfig.browser.json",
+    "test": "node --test community/tests/*.test.mjs",
+    "test:browser": "node community/tests/browser.mjs",
+    "db:local": "wrangler d1 migrations apply DB --local --config community/wrangler.jsonc",
+    "build:api": "wrangler deploy --dry-run --config community/wrangler.jsonc",
+    "setup:api": "node community/setup.mjs",
+    "predeploy:api": "wrangler d1 migrations apply DB --remote --config community/wrangler.production.jsonc",
+    "deploy:api": "wrangler deploy --config community/wrangler.production.jsonc",
+    "check:site": "node community/check-site.mjs"
+  },
+  "dependencies": {
+    "@auth0/auth0-spa-js": "2.32.0",
+    "jose": "6.3.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261214.1",
+    "esbuild": "0.28.2",
+    "miniflare": "5.20261210.0",
+    "playwright": "1.63.0",
+    "typescript": "7.0.2",
+    "wrangler": "4.174.0"
+  }
+}

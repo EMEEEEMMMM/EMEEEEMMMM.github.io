@@ -1,0 +1,75 @@
+<dialog id="account-dialog" class="community-ui" aria-labelledby="account-title">
+    <header class="community-row">
+        <h2 id="account-title">Sign in</h2>
+        <button type="button" class="community-link close-dialog" aria-label="Close account dialog">{{ partial "helper/icon" "close" }}</button>
+    </header>
+    <div id="account-guest">
+        <button type="button" data-login="login" class="community-button is-primary">Sign in with username</button>
+        <button type="button" data-login="signup" class="community-link">Create account</button>
+        <p class="community-note">Email is optional for registration.</p>
+        <div class="social-logins">
+            <button type="button" data-login="google-oauth2" class="community-button">
+                {{ partial "helper/icon" "brand-google" }}<span data-label>Continue with Google</span>
+            </button>
+            <button type="button" data-login="github" class="community-button">
+                <span aria-hidden="true">{{ partial "helper/icon" "brand-github" }}</span><span data-label>Continue with GitHub</span>
+            </button>
+        </div>
+    </div>
+    <div id="account-member" hidden>
+        <p id="sign-in-method" class="community-note"></p>
+        <form id="profile-form" novalidate>
+            <label for="reader-name">Public display name</label>
+            <div class="community-actions">
+                <input id="reader-name" autocomplete="nickname" maxlength="32" required aria-describedby="profile-error">
+                <button type="submit" class="community-button is-primary">Save</button>
+            </div>
+            <p id="profile-error" class="community-error" role="alert"></p>
+        </form>
+        <div id="connected-accounts" hidden>
+            <h3>Other sign-in methods</h3>
+            <p class="community-note">Connect an unused sign-in to keep your comments and likes together.</p>
+            {{ range slice (dict "id" "google-oauth2" "name" "Google") (dict "id" "github" "name" "GitHub") }}
+                <div class="community-row">
+                    <span>{{ .name }}</span>
+                    <button type="button" class="community-link" data-provider="{{ .id }}">Connect</button>
+                </div>
+            {{ end }}
+        </div>
+        <div class="community-row">
+            <button type="button" class="community-button" id="manage-blog" hidden>Manage community</button>
+            <button type="button" class="community-link" id="reader-signout">Sign out</button>
+        </div>
+    </div>
+    <p id="account-message" class="community-note" role="status"></p>
+    <p id="account-error" class="community-error" role="alert"></p>
+</dialog>
+
+<dialog id="manage-dialog" class="community-ui" aria-labelledby="manage-title">
+    <header class="community-row">
+        <h2 id="manage-title">Manage community</h2>
+        <button type="button" class="community-link close-dialog" aria-label="Close management dialog">{{ partial "helper/icon" "close" }}</button>
+    </header>
+    <div class="community-actions">
+        <label for="manage-filter">Show</label>
+        <select id="manage-filter">
+            <option value="pending">Awaiting review</option>
+            <option value="published">Published comments</option>
+            <option value="hidden">Hidden comments</option>
+            <option value="members">Readers</option>
+        </select>
+    </div>
+    <p class="community-note" id="manage-message" role="status"></p>
+    <p class="community-error" id="manage-error" role="alert"></p>
+    <div id="manage-list"></div>
+    <button type="button" id="more-items" class="community-link" hidden>Show more</button>
+</dialog>
+
+<dialog id="confirm-dialog" class="community-ui" aria-labelledby="confirm-title" aria-describedby="confirm-details">
+    <h2 id="confirm-title"></h2>
+    <p id="confirm-details"></p>
+    <form method="dialog" class="community-actions">
+        <button class="community-link" value="cancel" autofocus>Cancel</button>
+        <button class="community-button" id="confirm-action" value="confirm"></button>
+    </form>
+</dialog>

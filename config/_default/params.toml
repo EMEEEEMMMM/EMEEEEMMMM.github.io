@@ -66,7 +66,6 @@ favicon        = "img/avatar.png"
 [widgets]
     homepage = [
         { type = "search" },
-        { type = "", params = { limit = 5 } },
         { type = "categories", params = { limit = 10 } },
         { type = "tag-cloud", params = { limit = 10 } },
     ]
@@ -103,9 +102,14 @@ favicon        = "img/avatar.png"
         analytics  = true
         functional = true
 
+[community]
+    # Worker origin. Set HUGO_PARAMS_COMMUNITY_APIURL at build time to enable.
+    apiURL = ""
+    showReaders = false
+
 [comments]
     enabled  = true
-    provider = "disqus"
+    provider = "community"
 
     [comments.disqusjs]
         shortname  = ""

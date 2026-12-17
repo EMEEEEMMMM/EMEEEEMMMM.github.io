@@ -1,0 +1,16 @@
+{{- $post := .Page -}}
+{{- $compact := .Compact -}}
+{{- with partial "community/post" $post -}}
+    <div class="post-stats{{ if $compact }} post-stats--compact{{ end }}" data-post-stats="{{ . }}">
+        <span title="Page views">{{ partial "helper/icon" "eye" }}<span data-count="views">– views</span></span>
+        {{- if site.Params.community.showReaders }}
+            <span title="Estimated unique readers, counted once per browser">{{ partial "helper/icon" "readers" }}<span data-count="readers">– readers</span></span>
+        {{- end }}
+        <span title="Likes">{{ partial "helper/icon" "heart" }}<span data-count="likes">– likes</span></span>
+        {{- if partial "community/comments-open" $post }}
+            {{ if $compact }}<span title="Comments">{{ else }}<a href="{{ . }}#comments">{{ end }}
+                <span aria-hidden="true">{{ partial "helper/icon" "messages" }}</span><span data-count="comments">– comments</span>
+            {{ if $compact }}</span>{{ else }}</a>{{ end }}
+        {{- end }}
+    </div>
+{{- end -}}

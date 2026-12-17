@@ -25,6 +25,7 @@
                     {{- end }}
                 </footer>
             {{- end -}}
+            {{ partial "community/stats" (dict "Page" . "Compact" true) }}
         </div>
 
         {{- $image := partial "helper/image" (dict "Image" .Params.image "Resources" .Resources "Context" .) -}}

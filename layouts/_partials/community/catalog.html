@@ -1,0 +1,10 @@
+{{- $posts := dict -}}
+{{- range .Site.RegularPages -}}
+    {{- $post := . -}}
+    {{- with partial "community/post" $post -}}
+        {{- $entry := dict "title" $post.Title "comments" (partial "community/comments-open" $post) -}}
+        {{- $posts = merge $posts (dict . $entry) -}}
+    {{- end -}}
+{{- end -}}
+{{- $catalog := resources.FromString "community-posts.json" ($posts | jsonify) -}}
+{{- $catalog.Publish -}}

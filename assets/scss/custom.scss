@@ -1,4 +1,6 @@
 /* Place your custom SCSS in HUGO_SITE_FOLDER/assets/scss/custom.scss */
+@import "partials/community.scss";
+
 .interactive-canvas-wrap {
   width: 100%;
   /* Maintain aspect ratio based on width. 16/10 => padding-top: 10/16 = 62.5% */

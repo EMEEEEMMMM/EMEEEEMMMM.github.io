@@ -19,6 +19,8 @@ jobs:
     runs-on: ubuntu-latest
     env:
       HUGO_VERSION: 0.157.0
+      # Only this blog defaults to its live Worker. Forks can supply their own URL.
+      HUGO_PARAMS_COMMUNITY_APIURL: ${{ vars.COMMUNITY_API_URL || (github.repository == 'EMEEEEMMMM/EMEEEEMMMM.github.io' && 'https://myblog-community.emeeeemmmm.workers.dev') || '' }}
     steps:
       - name: Install Hugo CLI
         run: |
@@ -35,7 +37,17 @@ jobs:
         id: pages
         uses: actions/configure-pages@v5
 
-      - name: Build up Hugo¹
+      - uses: actions/setup-node@v4
+        if: ${{ env.HUGO_PARAMS_COMMUNITY_APIURL != '' }}
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install login SDK
+        if: ${{ env.HUGO_PARAMS_COMMUNITY_APIURL != '' }}
+        run: npm ci --omit=dev --ignore-scripts
+
+      - name: Build Hugo
         env:
           HUGO_CACHEDIR: ${{ runner.temp }}/hugo_cache
           HUGO_ENVIRONMENT: production
@@ -43,12 +55,13 @@ jobs:
           hugo \
             --gc \
             --minify \
+            --destination "${{ runner.temp }}/site" \
             --baseURL "https://EMEEEEMMMM.github.io/"
       
-      - name: upload the build©
+      - name: Upload the build
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./public
+          path: ${{ runner.temp }}/site
 
   deploy:
     environment:

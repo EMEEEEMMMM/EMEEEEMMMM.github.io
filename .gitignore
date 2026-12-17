@@ -1,0 +1,8 @@
+/node_modules/
+/.config/auth0/
+/.wrangler/
+/community/.wrangler/
+/community/wrangler.production.jsonc
+**/.dev.vars*
+**/.env
+**/.env.*

@@ -1,0 +1,6 @@
+{{- /* One canonical key for lists, article pages, and the Worker's published post catalog. */ -}}
+{{- $path := "" -}}
+{{- if and site.Params.community.apiURL .IsPage (in site.Params.mainSections .Section) (not .Draft) -}}
+    {{- $path = .RelPermalink -}}
+{{- end -}}
+{{- return $path -}}
