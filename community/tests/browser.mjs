@@ -175,7 +175,7 @@ async function runChecks(page) {
     await ready('#post-like[aria-pressed=true]');
     await page.reload();
     await ready('.post-stats :text-is("2 views")');
-    await ready('.site-stats :text-is("1 visitor")');
+    await ready('.site-stats :text-is("3 total views")');
     await ready('#post-like[aria-pressed=true]');
     await click('#post-like');
     await ready('#post-like[aria-pressed=false]');

@@ -1,6 +1,8 @@
 # 博客统计、登录和评论
 
-Hugo 继续发布到 GitHub Pages。Cloudflare Worker 读写 D1，Auth0 的托管登录页负责注册、密码和第三方授权。博客只接收登录结果。配置完成后，发新文章只需要走原来的 Hugo 发布流程。
+Hugo 继续发布到 GitHub Pages。Cloudflare Worker 读写 D1，Auth0 的托管登录页负责注册、密码和第三方授权。博客只接收登录结果。
+
+日常发文时，把 `content/posts/<文章目录>/index.md` 和配图提交并推送到 `main` 即可。确认文章已到发布日期且不是草稿。GitHub Actions 会自动构建博客并更新文章索引，无需提交 `public/` 或重新部署 Worker。
 
 ## 在本机试用
 
@@ -86,7 +88,7 @@ npm run deploy:api
 ## 统计口径和账号行为
 
 - 全站每次打开可见的 HTML 页面记一次浏览，文章页同时给当前文章记一次。列表只读取文章计数；草稿、404、登录回跳和接口刷新不重复计数。重新构建不会重置数据库。数据从接入时累积。
-- 单篇读者数默认隐藏，后台仍会去重统计。需要显示时，在 `config/_default/params.toml` 的 `[community]` 下把 `showReaders` 改为 `true` 并重新构建博客。
+- 单篇读者数和页脚访客数默认隐藏，后台仍会去重统计。在 `config/_default/params.toml` 的 `[community]` 下，`showReaders` 控制单篇读者数，`showVisitors` 控制全站访客数。将对应开关改为 `true` 并重新构建即可显示。
 - 访客数、单篇读者数按浏览器生成的随机标识分别去重，D1 只保存按路径计算的摘要。清缓存或换设备可能重复计数；浏览器不允许保存标识时只增加浏览量。统计是估算值。启用主题的 Cookie 同意设置后，统计和账户分别遵守 analytics、functional 选项。
 - 文章以 Hugo `.RelPermalink` 为键。改标题不影响路径时能保留数据；迁移 URL 前应固定 `slug`。`community-posts.json` 随站点生成，Worker 短暂缓存。文章头部设 `comments: false` 可关闭评论，点赞独立可用。
 - 游客只读；每个博客账号对每篇文章最多一个赞。读者能更新公开昵称、删除自己的评论。回复引用原文片段，删除原文保留回复。博主可以发布、隐藏、删除评论并限制或恢复读者的互动权限。

@@ -106,6 +106,7 @@ favicon        = "img/avatar.png"
     # Worker origin. Set HUGO_PARAMS_COMMUNITY_APIURL at build time to enable.
     apiURL = ""
     showReaders = false
+    showVisitors = false
 
 [comments]
     enabled  = true
