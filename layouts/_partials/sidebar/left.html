@@ -32,11 +32,15 @@
     {{- with .Site.Menus.social -}}
         <ol class="menu-social">
             {{ range . }}
+                {{- $label := .Name -}}
+                {{- if hasPrefix .URL "mailto:" -}}
+                    {{- $label = printf "%s: %s" .Name (strings.TrimPrefix "mailto:" .URL) -}}
+                {{- end -}}
                 <li>
-                    <a 
+                    <a
                         href='{{ .URL }}'
                         {{ if .Params.newTab }}target="_blank"{{ end }}
-                        {{ with .Name }}title="{{ . }}"{{ end }}
+                        {{ with $label }}title="{{ . }}" aria-label="{{ . }}"{{ end }}
                         rel="me"
                     >
                         {{ $icon := default "link" .Params.Icon }}

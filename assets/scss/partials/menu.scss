@@ -220,12 +220,30 @@
     margin: 0;
     display: flex;
     flex-direction: row;
-    gap: var(--spacing-sm);
+    gap: var(--spacing-2xl);
+
+    a {
+        display: flex;
+        // Expand each 24px icon's tap area without moving it off the sidebar grid.
+        padding: var(--spacing-sm);
+        margin: calc(-1 * var(--spacing-sm));
+        color: var(--body-text-color);
+
+        &:hover,
+        &:focus-visible {
+            color: var(--accent-color);
+        }
+
+        &:focus-visible {
+            outline: 2px solid currentColor;
+            outline-offset: 2px;
+        }
+    }
 
     svg {
         width: 24px;
         height: 24px;
-        stroke: var(--body-text-color);
+        stroke: currentColor;
         stroke-width: 1.33;
     }
 }

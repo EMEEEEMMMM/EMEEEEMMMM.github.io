@@ -2,8 +2,17 @@
     identifier = "github"
     name       = "GitHub"
     url        = "https://github.com/EMEEEEMMMM?tab=repositories"
+    weight     = 10
 
     [social.params]
         icon = "brand-github"
 
+[[social]]
+    identifier = "email"
+    name       = "Email"
+    url        = "mailto:shengchen2028@gmail.com"
+    weight     = 20
+
+    [social.params]
+        icon = "mail"
 
