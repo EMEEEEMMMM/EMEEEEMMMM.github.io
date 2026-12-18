@@ -1,11 +1,11 @@
 // Separate Hugo bundle: readers who only browse never download the Auth0 SDK.
-import { Auth0Client, type ICache } from '@auth0/auth0-spa-js';
+import { Auth0Client, GenericError, type ICache } from '@auth0/auth0-spa-js';
 import type { AuthSettings, Provider } from './types';
 
 const callback = `${location.origin}/`;
 
-// Hugo navigates between documents. Keep the SDK cache for this tab, not in persistent storage.
-const cache: ICache = {
+// Fall back to tab-only login when persistent browser storage is unavailable.
+const tabCache: ICache = {
     get<T>(key: string): T | undefined {
         const value = sessionStorage.getItem(key);
         return value ? JSON.parse(value) : undefined;
@@ -20,21 +20,25 @@ export type Login = 'login' | 'signup' | Social;
 export class LoginClient {
     private options;
     private client;
+    private subject?: string;
 
-    constructor({ domain, clientId, audience }: AuthSettings) {
+    constructor({ domain, clientId, audience }: AuthSettings, remember: boolean) {
         this.options = {
             domain, clientId,
             authorizationParams: { audience, scope: 'openid profile', redirect_uri: callback },
         };
-        this.client = new Auth0Client({ ...this.options, cache });
+        // Only the primary client shares its cache. The linking popup must stay in memory.
+        this.client = new Auth0Client({
+            ...this.options,
+            ...(remember ? { cacheLocation: 'localstorage' as const } : { cache: tabCache }),
+        });
     }
 
     start(mode: Login, returnTo: string) {
         return this.client.loginWithRedirect({
             appState: { returnTo },
             authorizationParams: {
-                prompt: 'login',
-                ...(mode === 'signup' ? { screen_hint: 'signup' } : {}),
+                ...(mode === 'signup' ? { screen_hint: 'signup', prompt: 'login' } : {}),
                 ...(mode === 'google-oauth2' || mode === 'github' ? { connection: mode } : {}),
             },
         });
@@ -47,10 +51,23 @@ export class LoginClient {
     }
 
     async current() {
-        const token = await this.client.getTokenSilently({ cacheMode: 'cache-only' });
-        if (!token) return null;
-        const user = await this.client.getUser();
-        return { token, name: user?.nickname || user?.preferred_username };
+        // A different social account may have signed in during a linking popup.
+        // Never silently switch the identity making a comment or a moderation request.
+        const expected = this.subject ?? (await this.client.getUser())?.sub;
+        if (!expected) return null;
+        try {
+            const token = await this.client.getTokenSilently({ timeoutInSeconds: 6 });
+            const user = await this.client.getUser();
+            if (!token || user?.sub !== expected) return null;
+            this.subject = expected;
+            return { token, name: user.nickname || user.preferred_username };
+        } catch (error) {
+            if (error instanceof GenericError && [
+                'login_required', 'consent_required', 'interaction_required', 'account_selection_required',
+                'mfa_required', 'invalid_grant',
+            ].includes(error.error)) return null;
+            throw error;
+        }
     }
 
     async connect(provider: Social) {
@@ -62,7 +79,8 @@ export class LoginClient {
         return { token, name: (await other.getUser())?.nickname };
     }
 
-    logout() {
-        return this.client.logout({ logoutParams: { returnTo: callback } });
+    logout(redirect: boolean) {
+        this.subject = undefined;
+        return this.client.logout(redirect ? { logoutParams: { returnTo: callback } } : { openUrl: false });
     }
 }

@@ -3,10 +3,21 @@ import type { Login, LoginClient, Social } from './auth';
 import type { AuthSettings, Profile } from './types';
 import { busy, byId, confirmAction, validateField } from './ui';
 
-const signedIn = 'blog.signedIn';
 const resumeKey = 'blog.resume';
 const providers = { auth0: 'username', 'google-oauth2': 'Google', github: 'GitHub' };
 const storageMessage = 'Allow storage in this tab to sign in.';
+
+function loginStorage(key: string, callback: boolean): Storage {
+    try {
+        if (callback) {
+            // Some browsers expose localStorage but reject writes.
+            localStorage.setItem(`${key}.probe`, '1');
+            localStorage.removeItem(`${key}.probe`);
+        }
+        if (callback || localStorage.getItem(key) || !sessionStorage.getItem(key)) return localStorage;
+    } catch { /* Try the existing tab-only cache. */ }
+    return sessionStorage;
+}
 
 // Auth0 always returns to the homepage. Do not log a second visit for either
 // the callback or the navigation back to the article that opened sign-in.
@@ -28,64 +39,93 @@ export function navigation() {
 
 export class Account {
     profile: Profile | null = null;
-    private token = '';
+    private readonly sessionKey: string;
+    private store?: Storage;
+    private sessionId: string | null = null;
     private sdk?: LoginClient;
     private anchor = '';
     private dialog = byId<HTMLDialogElement>('account-dialog');
     private error = byId('account-error');
     private notice = byId('account-message');
 
-    constructor(public auth: AuthSettings | null, public moderated: boolean, private refresh: () => void) {}
+    constructor(public auth: AuthSettings | null, public moderated: boolean, private refresh: () => void) {
+        this.sessionKey = `blog.signedIn:${auth?.clientId}`;
+    }
 
     private async client() {
         if (!this.sdk) {
             const module: typeof import('./auth') = await import(settings.authSrc!);
-            this.sdk = new module.LoginClient(this.auth!);
+            this.sdk = new module.LoginClient(this.auth!, this.store !== sessionStorage);
         }
         return this.sdk;
     }
 
+    private hasSession() {
+        return !!this.sessionId && this.store?.getItem(this.sessionKey) === this.sessionId;
+    }
+
+    private async credentials() {
+        const login = this.hasSession() ? await (await this.client()).current() : null;
+        if (!login || !this.hasSession()) throw new ApiError(401, 'Your sign-in has expired. Please sign in again.');
+        return login;
+    }
+
+    async endSession(redirect = false) {
+        this.profile = null;
+        if (!this.hasSession()) return;
+        this.store!.removeItem(this.sessionKey);
+        this.sessionId = null;
+        await this.sdk?.logout(redirect);
+    }
+
     async init(callback?: string) {
         if (!this.auth) return;
-        byId('reader-nav').hidden = false;
         byId('reader-account').onclick = () => this.open();
         this.bindDialog();
         try {
+            this.store = loginStorage(this.sessionKey, !!callback);
+            this.sessionId = this.store.getItem(this.sessionKey);
+            window.addEventListener('storage', event => {
+                if (event.storageArea !== this.store || (event.key !== null && event.key !== this.sessionKey)) return;
+                if (this.store?.getItem(this.sessionKey) === this.sessionId) return;
+                // Rebuild account-specific forms and permissions without counting another visit.
+                sessionStorage.setItem(resumeKey, location.href);
+                location.reload();
+            });
             if (callback) {
                 const target = await (await this.client()).finish(callback);
-                sessionStorage.setItem(signedIn, '1');
+                // A change signal for other tabs, never a credential or proof of identity.
+                this.sessionId = crypto.randomUUID();
+                this.store.setItem(this.sessionKey, this.sessionId);
                 if (target !== location.href) {
                     sessionStorage.setItem(resumeKey, target);
                     location.replace(target);
                     return;
                 }
             }
-            if (!sessionStorage.getItem(signedIn)) return;
-            const login = await (await this.client()).current();
-            if (!login) {
-                sessionStorage.removeItem(signedIn);
-                return;
-            }
-            this.token = login.token;
-            this.profile = await request<Profile>('me', 'POST', { post, name: login.name }, this.token);
+            if (!this.sessionId) return;
+            const login = await this.credentials();
+            this.profile = await request<Profile>('me', 'POST', { post, name: login.name }, login.token);
             this.update();
         } catch (error) {
-            if (error instanceof ApiError && error.status === 401) sessionStorage.removeItem(signedIn);
-            if (callback || this.sdk) {
+            if (error instanceof ApiError && error.status === 401) await this.endSession();
+            // A background restore must never interrupt someone reading the article.
+            if (callback) {
                 this.open();
                 this.error.textContent = error instanceof ApiError ? error.message : 'Sign-in did not finish. Please try again.';
             }
+        } finally {
+            byId('reader-nav').hidden = false;
         }
     }
 
     async api<T>(path: string, method = 'GET', data?: object): Promise<T> {
         try {
-            return await request<T>(path, method, data, this.token);
+            const { token } = await this.credentials();
+            return await request<T>(path, method, data, token);
         } catch (error) {
             if (error instanceof ApiError && error.status === 401) {
-                this.token = '';
-                this.profile = null;
-                sessionStorage.removeItem(signedIn);
+                await this.endSession();
                 byId<HTMLDialogElement>('manage-dialog').close();
                 this.refresh();
                 this.open(byId('comments') ? '#comments' : '');
@@ -151,9 +191,8 @@ export class Account {
         }
         const logout = byId<HTMLButtonElement>('reader-signout');
         logout.onclick = () => busy(logout, 'Signing out…', this.error, async () => {
-            sessionStorage.removeItem(signedIn);
             sessionStorage.setItem(resumeKey, `${location.origin}/`);
-            await (await this.client()).logout();
+            await this.endSession(true);
         });
         const form = byId<HTMLFormElement>('profile-form');
         const name = byId<HTMLInputElement>('reader-name');

@@ -10,6 +10,7 @@ const retry = offline.querySelector('button')!;
 const arrival = navigation();
 let recorded = arrival.resume || settings.track !== 'true';
 let initialized = false;
+let account: Account | undefined;
 
 function consent() {
     const { consentAnalytics, consentFunctional } = document.documentElement.dataset;
@@ -41,7 +42,7 @@ async function start() {
             reloadDiscussion();
             refreshCounts();
         };
-        const account = new Account(summary.auth, summary.moderated, refresh);
+        account = new Account(summary.auth, summary.moderated, refresh);
         await account.init(arrival.callback);
         reloadDiscussion = discussion(account, refreshCounts);
         setupManagement(account, refresh);
@@ -74,7 +75,7 @@ window.addEventListener('pageshow', event => {
 if (settings.analyticsConsent === 'true' || settings.functionalConsent === 'true') {
     window.addEventListener('onCookieConsentChange', () => queueMicrotask(() => {
         if (initialized && !consent().interact) {
-            location.reload();
+            void account?.endSession().finally(() => location.reload());
         } else if (!retry.disabled && (consent().count && !recorded || consent().interact && !initialized)) {
             void start();
         }

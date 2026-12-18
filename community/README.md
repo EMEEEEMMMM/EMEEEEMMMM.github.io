@@ -93,6 +93,7 @@ npm run deploy:api
 - 文章以 Hugo `.RelPermalink` 为键。改标题不影响路径时能保留数据；迁移 URL 前应固定 `slug`。`community-posts.json` 随站点生成，Worker 短暂缓存。文章头部设 `comments: false` 可关闭评论，点赞独立可用。
 - 游客只读；每个博客账号对每篇文章最多一个赞。读者能更新公开昵称、删除自己的评论。回复引用原文片段，删除原文保留回复。博主可以发布、隐藏、删除评论并限制或恢复读者的互动权限。
 - 读者用主账号登录后，可在 **Your account** 连接尚未独立注册博客账号的 Google/GitHub 身份。绑定后共用一份点赞和评论；不会按同名或同邮箱自动合并两个既有账号。博主使用指定的主身份。
-- Auth0 SDK 仅在需要登录或恢复登录时加载。登录缓存和评论草稿仅保存在当前标签页。密码由 Auth0 处理，D1 不保存密码或注册邮箱。
+- 在同一浏览器中重新打开博客时，Auth0 SDK 会复用仍有效的登录缓存。凭证即将过期时，博客会尝试通过 Auth0 会话静默续期；会话失效或浏览器阻止续期时，需要重新登录。主动退出会同步到其他博客标签页。
+- 主账号使用 Auth0 的 `localStorage` 缓存；浏览器不允许持久存储时退回当前标签页。登录跳转、评论草稿和绑定其他账号时的临时身份不会跨标签页保存。密码由 Auth0 处理，博客不保存密码，也不申请离线刷新令牌。
 
 按目前的 [Auth0 Free](https://auth0.com/pricing)、[Workers Free](https://developers.cloudflare.com/workers/platform/pricing/) 和 [D1 Free](https://developers.cloudflare.com/d1/platform/pricing/) 额度，小流量博客的核心功能可零月费运行。超出免费额度会影响可用性；生产邮件服务单独计算。

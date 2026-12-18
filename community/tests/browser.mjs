@@ -27,6 +27,8 @@ const worker = await testRuntime(catalog, { SITE_ORIGIN: origin });
 const api = (await worker.ready).origin;
 const codes = new Map();
 const logins = [];
+let activeUser;
+const cacheSeconds = 600;
 const demo = process.argv.includes('--demo');
 const shots = process.env.BLOG_SHOTS;
 if (shots) mkdirSync(shots, { recursive: true });
@@ -45,15 +47,16 @@ async function tenant(route) {
     if (url.pathname === '/authorize') {
         assert.equal(params.get('client_id'), clientId);
         assert.equal(params.get('code_challenge_method'), 'S256');
-        const mode = params.get('connection') || params.get('screen_hint') || 'login';
+        const silent = params.get('prompt') === 'none';
+        const mode = silent ? 'silent' : params.get('connection') || params.get('screen_hint') || 'login';
         logins.push(mode);
-        const sub = mode === 'github' ? author : mode === 'google-oauth2' ? 'google-oauth2|43' : 'auth0|reader';
+        if (!silent) activeUser = mode === 'github' ? author : mode === 'google-oauth2' ? 'google-oauth2|43' : 'auth0|reader';
         const code = randomUUID();
-        codes.set(code, { sub, params });
-        const response = { code, state: params.get('state') };
+        if (activeUser) codes.set(code, { sub: activeUser, params });
+        const response = { ...(activeUser ? { code } : { error: 'login_required' }), state: params.get('state') };
         const target = `${origin}/?${new URLSearchParams(response)}`;
         const navigate = params.get('response_mode') === 'web_message'
-            ? `opener.postMessage(${JSON.stringify({ type: 'authorization_response', response })}, '${origin}')`
+            ? `${silent ? 'parent' : 'opener'}.postMessage(${JSON.stringify({ type: 'authorization_response', response })}, '${origin}')`
             : `location.replace(${JSON.stringify(target)})`;
         return route.fulfill({ contentType: 'text/html', body: `<script>${navigate}</script>` });
     }
@@ -65,13 +68,14 @@ async function tenant(route) {
         const { sub, params } = attempt;
         assert.equal(createHash('sha256').update(body.code_verifier).digest('base64url'), params.get('code_challenge'));
         return route.fulfill({ headers, json: {
-            access_token: await sign(sub), token_type: 'Bearer', expires_in: 3600,
+            access_token: await sign(sub), token_type: 'Bearer', expires_in: cacheSeconds,
             id_token: await sign(sub, {
                 aud: clientId, nonce: params.get('nonce'), nickname: sub === author ? 'Bear' : 'River',
             }),
         } });
     }
     if (url.pathname === '/v2/logout') {
+        activeUser = undefined;
         return route.fulfill({ contentType: 'text/html', body: `<script>location.replace('${origin}/')</script>` });
     }
     throw new Error(`Unexpected login URL: ${url.pathname}`);
@@ -104,6 +108,7 @@ try {
         await closed;
     } else {
         await runChecks(page);
+        await checkReopening();
     }
 } catch (err) {
     for (const page of browser?.contexts()[0]?.pages() || []) {
@@ -115,6 +120,71 @@ try {
     await browser?.close();
     await worker.dispose();
     rmSync(dir, { recursive: true, force: true });
+}
+
+async function checkReopening() {
+    // Use an empty, disposable browser profile so this exercises an actual browser restart.
+    const launch = async () => {
+        const context = await chromium.launchPersistentContext(join(dir, 'reader-profile'), { headless: true });
+        await context.route(issuer + '**', tenant);
+        // Session checks don't need remote fonts or video downloads.
+        await context.route('https://fonts.googleapis.com/**', route => route.fulfill({ contentType: 'text/css', body: '' }));
+        context.setDefaultTimeout(12000);
+        return context;
+    };
+    const article = origin + Object.keys(catalog).find(path => catalog[path].comments);
+    const signIn = async tab => {
+        await tab.click('#reader-account');
+        await tab.click('[data-login="login"]');
+        await tab.waitForSelector('#reader-account.signed-in');
+    };
+    let context = await launch();
+    try {
+        const first = context.pages()[0];
+        await first.goto(origin, { waitUntil: 'domcontentloaded' });
+        await signIn(first);
+        const before = logins.length;
+        await context.close();
+
+        context = await launch();
+        const tab = context.pages()[0];
+        await tab.goto(article, { waitUntil: 'domcontentloaded' });
+        await tab.waitForSelector('#comment-body');
+        assert.equal(await tab.textContent('#comment-account'), 'River Chen');
+        const other = await context.newPage();
+        await other.goto(article, { waitUntil: 'domcontentloaded' });
+        await other.waitForSelector('#comment-body');
+        assert.equal(logins.length, before, 'Reopening and new tabs should use the cached login');
+
+        await tab.bringToFront();
+        const later = Date.now() + (cacheSeconds + 60) * 1000;
+        await tab.clock.setFixedTime(later);
+        await tab.click('#post-like');
+        await tab.waitForSelector('#post-like[aria-pressed=true]');
+        assert.deepEqual(logins.slice(before), ['silent'], 'A long read should need only a silent renewal');
+
+        await tab.click('#reader-account');
+        await tab.click('#reader-signout');
+        await tab.waitForURL(origin + '/', { waitUntil: 'domcontentloaded' });
+        await other.bringToFront();
+        await other.waitForSelector('#comment-signin');
+        await other.close();
+        await tab.bringToFront();
+        await tab.goto(article, { waitUntil: 'domcontentloaded' });
+        await tab.waitForSelector('#comment-signin');
+        assert.deepEqual(logins.slice(before), ['silent'], 'Explicit logout must stop automatic sign-in');
+
+        await signIn(tab);
+        activeUser = undefined;
+        await tab.clock.setFixedTime(later + (cacheSeconds + 60) * 1000);
+        await tab.reload({ waitUntil: 'domcontentloaded' });
+        await tab.waitForSelector('#comment-signin');
+        assert.equal(logins.at(-1), 'silent');
+        assert.equal(await tab.locator('#account-dialog').isVisible(), false);
+        console.log('Passed: browser restart, new tab, silent renewal, shared logout and expired session.');
+    } finally {
+        await context.close();
+    }
 }
 
 async function runChecks(page) {
