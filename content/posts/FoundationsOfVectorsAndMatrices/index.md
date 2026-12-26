@@ -1,6 +1,6 @@
 ---
 title: "Foundations of Vectors And Matrices"
-description: 
+description: "Mathematical foundations of vectors, norms, dot/cross products, and matrices used throughout AtlasPhys."
 date: 2026-04-04T11:47:35+08:00
 image: VectorSum.jpg
 math: true

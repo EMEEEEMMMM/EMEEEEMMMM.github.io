@@ -2,29 +2,39 @@
 *   Global style
 */
 :root {
+    color-scheme: light dark;
     --main-top-padding: 35px;
 
     @include respond(xl) {
         --main-top-padding: 50px;
     }
 
-    --body-background: #f5f5fa;
+    --body-background: #f6f5f0;
 
-    --accent-color: #34495e;
-    --accent-color-darker: #2c3e50;
-    --accent-color-text: #fff;
-    --body-text-color: #707070;
+    --accent-color: #155776;
+    --accent-color-darker: #0f4158;
+    --accent-color-text: #f9fafb;
+    --body-text-color: #495664;
+    --hairline-color: rgba(20, 27, 36, 0.11);
+    --surface-subtle: #eeece5;
 
     --tag-border-radius: 4px;
 
-    --section-separation: 40px;
+    --section-separation: 36px;
+
+    &[data-scheme="light"] {
+        color-scheme: light;
+    }
 
     &[data-scheme="dark"] {
-        --body-background: #303030;
-        --accent-color: #ecf0f1;
-        --accent-color-darker: #bdc3c7;
-        --accent-color-text: #000;
-        --body-text-color: rgba(255, 255, 255, 0.7);
+        color-scheme: dark;
+        --body-background: #0c1119;
+        --accent-color: #9dd7ee;
+        --accent-color-darker: #bfe6f5;
+        --accent-color-text: #0b1118;
+        --body-text-color: #c7d4de;
+        --hairline-color: rgba(244, 243, 237, 0.11);
+        --surface-subtle: #111824;
     }
 }
 
@@ -32,48 +42,49 @@
 *   Global font family
 */
 :root {
-    --sys-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Droid Sans", "Helvetica Neue";
-    --base-font-family: "Lato", var(--sys-font-family), sans-serif;
-    --code-font-family: Menlo, Monaco, Consolas, "Courier New", monospace;
+    --display-font-family: "EB Garamond", "Garamond", "Georgia", "Times New Roman", serif;
+    --sys-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    --base-font-family: "Source Sans 3", "Artifakt Element Book", var(--sys-font-family);
+    --code-font-family: "JetBrains Mono", "Consolas", ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
 /*
 *   Card style
 */
 :root {
-    --card-background: #fff;
-    --card-background-selected: #eaeaea;
+    --card-background: #ffffff;
+    --card-background-selected: #efede7;
 
-    --card-text-color-main: #000;
-    --card-text-color-secondary: #747474;
-    --card-text-color-tertiary: #767676;
-    --card-separator-color: rgba(218, 218, 218, 0.5);
+    --card-text-color-main: #141b24;
+    --card-text-color-secondary: #495664;
+    --card-text-color-tertiary: #596776;
+    --card-separator-color: rgba(20, 27, 36, 0.10);
 
-    --card-border-radius: 10px;
+    --card-border-radius: 6px;
 
     --card-padding: 20px;
 
     @include respond(md) {
-        --card-padding: 25px;
+        --card-padding: 26px;
     }
 
     @include respond(xl) {
-        --card-padding: 30px;
+        --card-padding: 32px;
     }
 
-    --small-card-padding: 25px 20px;
+    --small-card-padding: 22px 20px;
 
     @include respond(md) {
-        --small-card-padding: 25px;
+        --small-card-padding: 24px 22px;
     }
 
     &[data-scheme="dark"] {
-        --card-background: #424242;
-        --card-background-selected: rgba(255, 255, 255, 0.16);
-        --card-text-color-main: rgba(255, 255, 255, 0.9);
-        --card-text-color-secondary: rgba(255, 255, 255, 0.7);
-        --card-text-color-tertiary: rgba(255, 255, 255, 0.5);
-        --card-separator-color: rgba(255, 255, 255, 0.12);
+        --card-background: #121923;
+        --card-background-selected: rgba(244, 243, 237, 0.08);
+        --card-text-color-main: #f4f3ed;
+        --card-text-color-secondary: #c7d4de;
+        --card-text-color-tertiary: #92a4b4;
+        --card-separator-color: rgba(244, 243, 237, 0.10);
     }
 }
 
@@ -82,13 +93,13 @@
 */
 :root {
     --article-font-family: var(--base-font-family);
-    --article-font-size: 1.6rem;
+    --article-font-size: 1.65rem;
 
     @include respond(md) {
-        --article-font-size: 1.7rem;
+        --article-font-size: 1.78rem;
     }
 
-    --article-line-height: 1.85;
+    --article-line-height: 1.72;
 }
 
 /*
@@ -124,13 +135,13 @@
     --kbd-border-color: #dadada;
 
     &[data-scheme="dark"] {
-        --code-background-color: #272822;
-        --code-text-color: rgba(255, 255, 255, 0.9);
+        --code-background-color: #161f2b;
+        --code-text-color: #e6ecf2;
 
-        --table-border-color: #717171;
-        --tr-even-background-color: #545454;
+        --table-border-color: rgba(244, 243, 237, 0.16);
+        --tr-even-background-color: #151e2a;
 
-        --blockquote-background-color: rgb(75 75 75);
+        --blockquote-background-color: #141c28;
     }
 }
 

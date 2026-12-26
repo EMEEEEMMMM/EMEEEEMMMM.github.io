@@ -13,7 +13,7 @@ tags:
     - EPA
     - Math
     - Vectors
-    - Collisison Detection
+    - Collision Detection
 build:
     list: always    # Change to "never" to hide the page from the list
 ---
@@ -32,7 +32,7 @@ $${\rm{A}} \oplus B = \left\{ {a + b|a \in A,b \in B} \right\}$$
 #### Difference:
 $${\rm{A}} \ominus B = \left\{ {a + \left( { - {\rm{b}}} \right)|a \in A,b \in B} \right\}$$
 #### Properties:
-1. **Preservation of Convexity:** If objects A and B are convex, their Minkowski difference $A \ominus B$ is strictly convex.
+1. **Preservation of Convexity:** If objects A and B are convex, their Minkowski difference $A \ominus B$ is convex.
 2. **Intersection Equivalence:** Objects A and B intersect if and only if the origin vector is contained within their Minkowski difference, i.e., $(0,0) \in A \ominus B$.
 
 ### Support function(2 dimension):
@@ -98,7 +98,7 @@ The standard EPA pipeline proceeds as follows:
 
 1.  **Find the Closest Feature:** Obtain the edge (in 2D) or face (in 3D) of the simplex with the shortest perpendicular distance to the origin. Denote the corresponding Minkowski difference vertices of this edge as $M_1, M_2$. Find the normal vector perpendicular to this edge and directed away from the origin.
 2.  **Support Point Sampling:** Calculate a new Minkowski difference support point, $M_3$, by evaluating the support function along this normal direction. 
-3.  **Collinearity/Convergence Check:** If $\left| M_1 - M_3 \right| + \left| M_2 - M_3 \right| < \epsilon$, exit the iteration. *(Academic Note: This condition checks if $M_3$ lies exactly on the segment $M_1 M_2$. In practice, standard 3D EPA checks if the dot product of $M_3$ along the normal is minimally larger than the distance to the face).*
+3.  **Collinearity/Convergence Check:** If $\left| M_1 - M_3 \right| + \left| M_2 - M_3 \right| - \left| M_1 - M_2 \right| < \epsilon$, exit the iteration. *(Academic Note: This triangle-inequality check tests whether $M_3$ lies on the segment $M_1 M_2$. In practice, standard 3D EPA checks whether the projection of $M_3$ along the face normal exceeds the face distance by less than $\epsilon$.)*
 4.  **Directional Progress Check:** If $M_3$ does not belong to the furthest point found in the direction (i.e., no significant progress is made outward), exit the iteration. The current distance to the feature is the penetration depth.
 5.  **Duplication Check:** If $M_1 = M_3$ or $M_2 = M_3$, indicating a repetition in the existing simplex, exit the iteration. The algorithm has found the true boundary.
 6.  **Expansion:** If the checks pass, split the closest edge/face by inserting $M_3$, creating new edges/faces, and repeat the process from Step 1 until the exact boundary is met.
@@ -106,10 +106,10 @@ The standard EPA pipeline proceeds as follows:
 
 ## Implementation
 
-The full implementation of GJK and EPA can be find at <https://github.com/EMEEEEMMMM/AtlasPhys/blob/main/prototype_python/utils/GJK.py> and <https://github.com/EMEEEEMMMM/AtlasPhys/blob/main/prototype_python/utils/EPA.py>.
+The full implementation of GJK and EPA can be found at <https://github.com/EMEEEEMMMM/AtlasPhys/blob/main/prototype_python/utils/GJK.py> and <https://github.com/EMEEEEMMMM/AtlasPhys/blob/main/prototype_python/utils/EPA.py>.
 
 The visualization of GJK made by AI.
 {{< interactive-canvas id="gjk3dCanvas" js="gjk-demo.js" >}}
 <div style="text-align: center; margin-top: -1rem; margin-bottom: 2rem;">
-    <button id="nextStepBtn" style="padding: 0.6rem 1.5rem; background: #2563eb; color #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: bold;">Next Step </button>
+    <button id="nextStepBtn" style="padding: 0.6rem 1.5rem; background: #155776; color: #fff; border: none; border-radius: 6px; cursor: pointer; font-weight: 600;">Next Step</button>
 </div>

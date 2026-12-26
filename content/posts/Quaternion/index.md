@@ -1,6 +1,6 @@
 ---
 title: "Quaternions"
-description: 
+description: "Building from complex numbers to unit quaternions for gimbal-lock-free 3D rotations in physics engines."
 date: 2026-05-23T12:59:51+08:00
 image: cover.png
 math: true

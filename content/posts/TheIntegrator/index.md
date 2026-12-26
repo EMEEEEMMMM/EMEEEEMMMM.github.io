@@ -1,6 +1,6 @@
 ---
 title: "The Integrator"
-description: determines the position of the objects at the next moment
+description: "Semi-implicit Euler integration for updating rigid-body positions and velocities at each timestep."
 date: 2026-03-13T23:07:28+08:00
 image: cover.png
 math: true

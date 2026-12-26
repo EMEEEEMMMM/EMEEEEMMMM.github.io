@@ -1,13 +1,19 @@
 ---
 title: "Implicit Incompressible SPH 1"
-description: 
+description: "First-principles derivation of Implicit Incompressible SPH (Ihmsen et al., TVCG 2013): symmetric pressure forces, relaxed Jacobi, boundaries, and surface reconstruction."
 date: 2026-08-08T21:06:42+08:00
 image: cover.png
 math: true
 license: CC BY-NC-SA 4.0
 comments: true
 categories:
+    - Fluid Simulation
 tags:
+    - SPH
+    - IISPH
+    - DFSPH
+    - Fluid Simulation
+    - Math
 build:
   list: always    # Change to "never" to hide the page from the list
 ---
@@ -19,19 +25,24 @@ build:
 >
 ---
 
-<div style="text-align:center;margin:1.6rem 0;">
-<video 
-  controls 
-  muted 
-  loop 
-  preload="metadata"
-  style="max-width:100%;border-radius:8px;"
+<div style="margin:1.6rem 0;">
+<video
+  controls
+  muted
+  loop
+  playsinline
+  width="1920"
+  height="1080"
+  preload="none"
+  loading="lazy"
+  style="width:100%;height:auto;border-radius:6px;display:block;"
 >
   <source src="/videos/output.mp4" type="video/mp4">
-  浏览器不支持视频播放
+  Your browser does not support embedded video playback.
 </video>
-<br>
-<small style="color:#777;">headless, 1920x1080, 120fps, 64000 particles, grid 0.5, DFSPH</small>
+<p style="margin:0.65rem 0 0;font-size:0.9em;opacity:0.78;">
+  Separate earlier run from the <strong>SPHFluidSim</strong> engine: 64,000 particles, DFSPH solver, 1920×1080 headless export (120 fps target cadence — not solver runtime speed). For the 10,077,696-particle offline dam-break film and architecture breakdown, see the <a href="/projects/sphfluidsim/">SPHFluidSim case study</a>.
+</p>
 </div>
 
 

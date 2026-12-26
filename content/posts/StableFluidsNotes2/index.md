@@ -1,12 +1,13 @@
 ---
 title: "Stable Fluids Notes 2"
-description: 
+description: "Walking through a C++/OpenGL 3D reproduction of Jos Stam's Stable Fluids (SIGGRAPH 1999): MAC grid, FFT Poisson solver, and volume ray marching."
 date: 2026-07-31T19:20:41+08:00
 image: cover.png
 math: true
 license: CC BY-NC-SA 4.0
 comments: true
 categories:
+    - Fluid Simulation
     - Notes
 tags:
     - Math
@@ -420,7 +421,7 @@ D["Project"]
 E["Next time step"]
 A -- $$\mathbf{w}_1(x) = \mathbf{w}_0 (x) + \Delta t \mathbf{f}(x,t)$$ --> B
 B -- $$\mathbf{w}_2(x) = \mathbf{w}_1 (\mathbf{p}(x, -\Delta t))$$ --> C
-C -- $$\mathbf{w}_3(\mathbf{k}) = \mathbf{w}_2(\mathbf{k})/(1+\nu\Delta tk^2$$ --> D
+C -- $$\mathbf{w}_3(\mathbf{k}) = \mathbf{w}_2(\mathbf{k})/(1+\nu\Delta t k^2)$$ --> D
 D -- $$\mathbf{w}_4 = \mathbf{P}\mathbf{w}_3$$ --> E
 ```
 For periodic boundary condition:
@@ -436,7 +437,7 @@ G["Next time step"]
 A -- $$\mathbf{w}_1(x) = \mathbf{w}_0 (x) + \Delta t \mathbf{f}(x,t)$$ --> B
 B -- $$\mathbf{w}_2(x) = \mathbf{w}_1 (\mathbf{p}(x, -\Delta t))$$ --> C
 C -- $$\hat{\mathbf{w}}_2(\mathbf{k}) = FFT \{\mathbf{w}_2\} $$ --> D
-D -- $$\hat{\mathbf{w}}_{3} (\mathbf{k}) = \hat{\mathbf{w}}_2(\mathbf{k})/(1+\nu\Delta tk^2$$ --> E
+D -- $$\hat{\mathbf{w}}_{3} (\mathbf{k}) = \hat{\mathbf{w}}_2(\mathbf{k})/(1+\nu\Delta t k^2)$$ --> E
 E -- $$\hat{\mathbf{w}}_4 = \mathbf{P}\hat{\mathbf{w}}_3$$ --> F
 F -- $$\mathbf{w}_4 = FFT^{-1}\{\hat{\mathbf{w}}_4\}$$ --> G
 ```

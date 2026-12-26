@@ -10,7 +10,9 @@
 <meta name="twitter:description" {{ printf "content=%q" $description | safeHTMLAttr }}>
 
 {{- $image := partial "helper/image" (dict "Image" .Params.image "Resources" .Resources "Context" .) -}}
+<meta name="twitter:card" content="{{ .Site.Params.opengraph.twitter.card }}">
 {{- if $image -}}
-    <meta name="twitter:card" content="{{ .Site.Params.opengraph.twitter.card }}">
-    <meta name="twitter:image" content='{{ absURL $image.permalink }}' />
+    <meta name="twitter:image" content='{{ absURL $image.Permalink }}' />
+{{- else -}}
+    <meta name="twitter:image" content='{{ absURL "img/projects/sph-poster.webp" }}' />
 {{- end -}}

@@ -1,0 +1,33 @@
+{{ define "body-class" }}article-page project-page{{ end }}
+
+{{ define "main" }}
+    <article class="project-monograph">
+        <a class="project-monograph__back" href="/projects/">← Back to Selected Work</a>
+        <p class="portfolio-eyebrow">Flagship Case Study{{ with .Params.version }} · {{ . }}{{ end }}</p>
+        <h1 class="project-monograph__title">{{ .Title }}</h1>
+        {{- with .Params.subtitle -}}
+            <p class="project-monograph__subtitle">{{ . }}</p>
+        {{- end -}}
+
+        <dl class="project-monograph__meta">
+            {{- with .Params.role -}}
+                <div><dt>Role</dt><dd>{{ . }}</dd></div>
+            {{- end -}}
+            {{- with .Params.stack -}}
+                <div><dt>Stack</dt><dd>{{ . }}</dd></div>
+            {{- end -}}
+            {{- with .Params.repo -}}
+                <div><dt>Repository</dt><dd><a href="{{ . }}" target="_blank" rel="noopener">github.com/EMEEEEMMMM/SPHFluidSim</a></dd></div>
+            {{- end -}}
+        </dl>
+
+        <section class="article-content">
+            {{ .Content | replaceRE "(<table>(?:.|\n)+?</table>)" "<div class=\"table-wrapper\">${1}</div>" | safeHTML }}
+        </section>
+
+        {{ partialCached "article/components/math.html" . }}
+    </article>
+
+    {{- partialCached "footer/footer" . -}}
+    {{- partialCached "article/components/photoswipe" . -}}
+{{ end }}

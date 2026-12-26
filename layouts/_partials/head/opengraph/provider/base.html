@@ -39,5 +39,7 @@
 
 {{ $image := partial "helper/image" (dict "Image" .Params.image "Resources" .Resources "Context" .) }}
 {{- if $image -}}
-    <meta property='og:image' content='{{ absURL $image.permalink }}' />
+    <meta property='og:image' content='{{ absURL $image.Permalink }}' />
+{{- else -}}
+    <meta property='og:image' content='{{ absURL "img/projects/sph-poster.webp" }}' />
 {{- end -}}

@@ -5,18 +5,20 @@ rssFullContent = true
 # lastmod = sort by last modified date, in descending order
 SortBy         = "default"
 favicon        = "img/avatar.png"
+description    = "Portfolio and research notebook of Sheng Chen — physics simulation, computer graphics, and the mathematics behind them."
 
 [footer]
     since      = 2026
-    customText = ""
+    customText = "Sheng Chen · IBDP Class of 2028, WFLA Shanghai"
 
 [dateFormat]
     published   = ":date_full"
     lastUpdated = ":date_full"
 
 [sidebar]
-    compact = false
-    avatar  = "img/avatar.png"
+    compact  = false
+    avatar   = "img/avatar.png"
+    subtitle = "Physics simulation, computer graphics, and mathematics."
 
 [article]
     headingAnchor = false

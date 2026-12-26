@@ -1,12 +1,13 @@
 ---
 title: "Stable Fluids Notes"
-description: 
+description: "Vector calculus prerequisites—partial derivatives, gradients, divergence, curl, and Laplacians—for Jos Stam's Stable Fluids."
 date: 2026-07-18T20:45:52+08:00
 image: cover.png
 math: true
 license: CC BY-NC-SA 4.0
 comments: true
 categories:
+    - Fluid Simulation
     - Notes
 tags:
     - Math

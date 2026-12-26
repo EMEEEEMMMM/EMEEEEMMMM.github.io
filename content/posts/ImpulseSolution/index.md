@@ -1,6 +1,6 @@
 ---
 title: "Impulse Solution"
-description: 
+description: "Step-by-step derivation of scalar normal impulse for frictionless 3D rigid-body collisions with angular response."
 date: 2026-03-31T19:30:31+08:00
 image: cover.png
 math: true

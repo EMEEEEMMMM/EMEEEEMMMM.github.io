@@ -1,6 +1,6 @@
 ---
 title: "Structure Of The Engine"
-description: 
+description: "Architecture retrospective of AtlasPhys across two implementations: Python (GJK/EPA + PBD) and C++ (SAT + XPBD)."
 date: 2026-06-18T14:05:02+08:00
 image: cover.png
 math: true
@@ -13,7 +13,7 @@ tags:
     - EPA
     - Math
     - Vectors
-    - Collisison Detection
+    - Collision Detection
 build:
     list: always    # Change to "never" to hide the page from the list
 ---
@@ -78,7 +78,7 @@ $${\rm{A}} \oplus B = \left\{ {a + b|a \in A,b \in B} \right\}$$
 $${\rm{A}} \ominus B = \left\{ {a + \left( { - {\rm{b}}} \right)|a \in A,b \in B} \right\}$$
 ##### Properties:
 1. A and B convex -> ${\rm{A}} \ominus B$ convex
-2. A and B intersect -> $\left( {0,0} \right) \in A \ominus
+2. A and B intersect -> $(0,0) \in A \ominus B$
 #### Support function(2 dimension):
 
 C(Minkowski Sum):

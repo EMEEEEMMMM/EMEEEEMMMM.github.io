@@ -1,16 +1,195 @@
+{{ define "head" }}
+    <link rel="preload" as="image" href="/img/projects/sph-poster.webp" fetchpriority="high" type="image/webp">
+{{ end }}
+
 {{ define "main" }}
     {{- $paginator := partial "helper/paginator.html" . -}}
+    {{- if not $paginator.HasPrev -}}
+        <section class="home-hero">
+            <p class="portfolio-eyebrow">Physics Simulation · Computer Graphics · Mathematics</p>
+            <h1 class="home-hero__title">Sheng Chen</h1>
+            <p class="home-hero__lead">
+                I build physics simulators and graphics tools from first-principles math, and write openly about the derivations, pivots, and limitations behind them.
+            </p>
+            <p class="home-hero__meta">IBDP Honors Class of 2028 · WFLA Shanghai · HL Math, Physics &amp; Chemistry</p>
+            <div class="home-hero__actions">
+                <a class="portfolio-btn portfolio-btn--primary" href="/projects/">All Projects</a>
+                <a class="portfolio-btn portfolio-btn--secondary" href="/page/about/">About &amp; Résumé</a>
+            </div>
+        </section>
 
-    <section class="article-list">
-        {{ range $index, $element := $paginator.Pages }}
-            {{ partial "article-list/default" . }}
-        {{ end }}
-    </section>
+        <section class="flagship-feature" aria-labelledby="flagship-title">
+            <div class="flagship-feature__media">
+                <video
+                    id="sph-hero-video"
+                    width="1920"
+                    height="1080"
+                    muted
+                    loop
+                    playsinline
+                    preload="none"
+                    aria-label="Silent loop preview of the SPHFluidSim 10,077,696-particle DFSPH dam-break simulation transitioning from particle cloud to reconstructed water surface"
+                >
+                    <source src="/videos/sph-loop.mp4" type="video/mp4">
+                </video>
+                <button
+                    type="button"
+                    class="flagship-feature__toggle"
+                    id="sph-loop-toggle"
+                    aria-controls="sph-hero-video"
+                >Play preview</button>
+            </div>
+            <div class="flagship-feature__body">
+                <p class="portfolio-eyebrow" style="margin-bottom:0;">Featured Case Study · v1.11.0</p>
+                <h2 class="flagship-feature__title" id="flagship-title"><a href="/projects/sphfluidsim/">SPHFluidSim</a></h2>
+                <p class="flagship-feature__desc">
+                    What happens when a block of water is suddenly released—and how do you reconstruct continuous optical water from 10,077,696 discrete particle coordinates? A dual-solver C++17/CUDA engine paired with a separate offline CPU surface and refraction film pipeline.
+                </p>
+                <dl class="flagship-feature__specs">
+                    <div>
+                        <dt>Solvers</dt>
+                        <dd>IISPH &amp; DFSPH</dd>
+                    </div>
+                    <div>
+                        <dt>Offline Film Cache</dt>
+                        <dd>10,077,696 (216³)</dd>
+                    </div>
+                    <div>
+                        <dt>CPU DFSPH</dt>
+                        <dd>27.6 ms @ 32.8k</dd>
+                    </div>
+                    <div>
+                        <dt>CUDA IISPH (P600)</dt>
+                        <dd>2.7× vs CPU @ 8k</dd>
+                    </div>
+                </dl>
+                <div class="flagship-feature__actions">
+                    <a class="portfolio-btn portfolio-btn--primary" href="/projects/sphfluidsim/">Watch Films &amp; Case Study</a>
+                    <a class="portfolio-btn portfolio-btn--secondary" href="/posts/implicitincompressiblesph/">IISPH Notes</a>
+                    <a class="portfolio-btn portfolio-btn--secondary" href="https://github.com/EMEEEEMMMM/SPHFluidSim" target="_blank" rel="noopener">GitHub Source</a>
+                </div>
+                <p class="flagship-feature__note">Poster shown first to save bandwidth. Film visuals come from an offline CPU renderer reading DFSPH XYZ snapshots—separate from interactive solver FPS.</p>
+            </div>
+        </section>
+
+        <section class="work-section" aria-labelledby="selected-work-heading">
+            <div class="portfolio-section-head">
+                <h2 id="selected-work-heading">Selected Work</h2>
+                <a class="portfolio-link" href="/projects/">Full index →</a>
+            </div>
+            <div class="work-grid">
+                <article class="work-card">
+                    <p class="work-card__meta">Fluid Simulation · Grid-Based</p>
+                    <h3 class="work-card__title"><a href="https://github.com/EMEEEEMMMM/FluidSimulationRP" target="_blank" rel="noopener">Stable Fluids 3D</a></h3>
+                    <p class="work-card__question">Translating Jos Stam's SIGGRAPH 1999 paper from Fourier analysis into a working 3D solver with staggered MAC grids, FFT Poisson projection, and OpenGL 3.3 volume ray marching.</p>
+                    <p class="work-card__stack">C++ · OpenGL 3.3 · ImGui · FFT · GLSL</p>
+                    <div class="work-card__links">
+                        <a href="/posts/stablefluidsnotes2/">Code Walkthrough</a>
+                        <a href="/posts/stablefluidsnotes/">Math Prereqs</a>
+                        <a href="https://github.com/EMEEEEMMMM/FluidSimulationRP" target="_blank" rel="noopener">Source</a>
+                    </div>
+                </article>
+
+                <article class="work-card">
+                    <p class="work-card__meta">Rigid-Body Dynamics · Two Editions</p>
+                    <h3 class="work-card__title"><a href="https://github.com/EMEEEEMMMM/AtlasPhys" target="_blank" rel="noopener">AtlasPhys</a></h3>
+                    <p class="work-card__question">A year-long rigid-body engine built twice: Python (GJK/EPA, PBD, impulse solver with separate positional correction) followed by a C++ rewrite pivoting to SAT and XPBD after hitting narrow-phase debugging costs.</p>
+                    <p class="work-card__stack">Python · C++ · OpenGL · PyQt6 · ImGui</p>
+                    <div class="work-card__links">
+                        <a href="/posts/structureoftheengine/">Architecture Pivot</a>
+                        <a href="/posts/gjkandepa/">Interactive GJK</a>
+                        <a href="https://github.com/EMEEEEMMMM/AtlasPhys" target="_blank" rel="noopener">Source</a>
+                    </div>
+                </article>
+
+                <article class="work-card">
+                    <p class="work-card__meta">Computer Vision · WFLA CAS Lead</p>
+                    <h3 class="work-card__title">Campus 3DGS Capture Platform</h3>
+                    <p class="work-card__question">Full-stack capture and QA workflow (~18k LOC) for reconstructing the entire school campus in 3D Gaussian Splatting—scoring photo sharpness, exposure, and COLMAP reconstructability on upload.</p>
+                    <p class="work-card__stack">FastAPI · React · TypeScript · COLMAP · 3DGS</p>
+                    <div class="work-card__links">
+                        <a href="/page/about/">Project Summary &amp; Résumé</a>
+                    </div>
+                </article>
+
+                <article class="work-card">
+                    <p class="work-card__meta">Math &amp; Graphics Foundations</p>
+                    <h3 class="work-card__title"><a href="/posts/quaternion/">Derivations Series</a></h3>
+                    <p class="work-card__question">Self-contained mathematical notes powering these engines: vectors and matrices, symplectic Euler integration, impulse mechanics, unit quaternions, calculus, and Fourier analysis.</p>
+                    <p class="work-card__stack">LaTeX / KaTeX · Worked Proofs · Code Bridges</p>
+                    <div class="work-card__links">
+                        <a href="/posts/quaternion/">Quaternions</a>
+                        <a href="/posts/impulsesolution/">Impulse</a>
+                        <a href="/posts/theintegrator/">Integrator</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="notebook-section" aria-labelledby="notebook-heading">
+            <div class="portfolio-section-head">
+                <h2 id="notebook-heading">Research Notebook</h2>
+                <a class="portfolio-link" href="/page/archives/">Archives &amp; tags →</a>
+            </div>
+            <div class="notebook-list">
+                {{- range $paginator.Pages -}}
+                    {{- $img := partial "helper/image" (dict "Image" .Params.image "Resources" .Resources "Context" .) -}}
+                    {{- $isPlate := in (slice "Impulse Solution" "Math Notes" "Quaternions" "The Integrator") .Title -}}
+                    {{- if and (not $isPlate) $img $img.Width $img.Height -}}
+                        {{- if gt (div (float $img.Width) (float $img.Height)) 2.6 -}}
+                            {{- $isPlate = true -}}
+                        {{- end -}}
+                    {{- end -}}
+                    <article class="notebook-row{{ if $img }} has-thumb{{ end }}">
+                        {{- if $img -}}
+                            {{- $thumbSrc := $img.Permalink -}}
+                            {{- with $img.Resource -}}
+                                {{- if reflect.IsImageResourceProcessable . -}}
+                                    {{- if $isPlate -}}
+                                        {{- $thumbSrc = (.Fit "560x336 webp q92").RelPermalink -}}
+                                    {{- else -}}
+                                        {{- $thumbSrc = (.Fill "440x264 webp q90 Center").RelPermalink -}}
+                                    {{- end -}}
+                                {{- end -}}
+                            {{- end -}}
+                            <a class="notebook-row__thumb{{ if $isPlate }} is-plate{{ end }}" href="{{ .RelPermalink }}" aria-hidden="true" tabindex="-1">
+                                <img src="{{ $thumbSrc }}" width="440" height="264" loading="lazy" alt="">
+                            </a>
+                        {{- end -}}
+                        <div class="notebook-row__main">
+                            <div class="notebook-row__meta">
+                                <time class="notebook-row__date" datetime='{{ .Date.Format "2006-01-02" }}'>{{ .Date.Format "2006-01-02" }}</time>
+                                <span class="notebook-row__cat">
+                                    {{- with .Params.categories -}}{{ index . 0 }}{{- else -}}Note{{- end -}}
+                                </span>
+                            </div>
+                            <a class="notebook-row__link" href="{{ .RelPermalink }}">
+                                <span class="notebook-row__title">{{ .Title }}</span>
+                                {{- with .Params.description -}}
+                                    <span class="notebook-row__desc">{{ . }}</span>
+                                {{- end -}}
+                            </a>
+                            {{ partial "community/stats" (dict "Page" . "Compact" false) }}
+                        </div>
+                    </article>
+                {{- end -}}
+            </div>
+        </section>
+    {{- else -}}
+        <section class="article-list">
+            {{ range $paginator.Pages }}
+                {{ partial "article-list/default" . }}
+            {{ end }}
+        </section>
+    {{- end -}}
 
     {{- partial "pagination.html" . -}}
     {{- partial "footer/footer" . -}}
 {{ end }}
 
 {{ define "right-sidebar" }}
-    {{ partial "sidebar/right.html" (dict "Context" . "Scope" "homepage") }}
+    {{- $paginator := partial "helper/paginator.html" . -}}
+    {{ if $paginator.HasPrev }}
+        {{ partial "sidebar/right.html" (dict "Context" . "Scope" "homepage") }}
+    {{ end }}
 {{ end }}

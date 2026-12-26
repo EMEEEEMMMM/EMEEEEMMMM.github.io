@@ -1,0 +1,82 @@
+{{ define "main" }}
+    <section class="home-hero">
+        <p class="portfolio-eyebrow">Selected Work</p>
+        <h1 class="home-hero__title">Projects</h1>
+        <p class="home-hero__lead">
+            Independent simulation engines, graphics pipelines, and engineering systems—each paired with its underlying mathematics, source repository, and honest limitations.
+        </p>
+    </section>
+
+    {{- range .RegularPages.ByWeight -}}
+        {{- $project := . -}}
+        <section class="flagship-feature">
+            {{- with .Params.image -}}
+                <div class="flagship-feature__media">
+                    <a href="{{ $project.RelPermalink }}">
+                        <img src="{{ . }}" width="1920" height="1080" fetchpriority="high" alt="Featured render from {{ $project.Title }}">
+                    </a>
+                </div>
+            {{- end -}}
+            <div class="flagship-feature__body">
+                <p class="portfolio-eyebrow" style="margin-bottom:0;">Flagship Case Study · {{ .Params.version }}</p>
+                <h2 class="flagship-feature__title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+                <p class="flagship-feature__desc">{{ .Params.description }}</p>
+                <p class="work-card__stack">{{ .Params.stack }}</p>
+                <div class="flagship-feature__actions">
+                    <a class="portfolio-btn portfolio-btn--primary" href="{{ .RelPermalink }}">Open Case Study &amp; Films</a>
+                    {{- with .Params.repo -}}
+                        <a class="portfolio-btn portfolio-btn--secondary" href="{{ . }}" target="_blank" rel="noopener">GitHub Source</a>
+                    {{- end -}}
+                </div>
+            </div>
+        </section>
+    {{- end -}}
+
+    <div class="work-grid">
+        <article class="work-card">
+            <p class="work-card__meta">Fluid Simulation · Grid-Based</p>
+            <h2 class="work-card__title"><a href="https://github.com/EMEEEEMMMM/FluidSimulationRP" target="_blank" rel="noopener">Stable Fluids 3D</a></h2>
+            <p class="work-card__question">3D reproduction of Jos Stam's SIGGRAPH 1999 paper featuring staggered MAC grids, trilinear semi-Lagrangian advection, FFT Poisson projection under periodic boundaries, and OpenGL 3.3 volume ray marching.</p>
+            <p class="work-card__stack">C++ · OpenGL 3.3 · ImGui · FFT · GLSL</p>
+            <div class="work-card__links">
+                <a href="/posts/stablefluidsnotes2/">Code Walkthrough</a>
+                <a href="/posts/stablefluidsnotes/">Math Notes</a>
+                <a href="https://github.com/EMEEEEMMMM/FluidSimulationRP" target="_blank" rel="noopener">Source</a>
+            </div>
+        </article>
+
+        <article class="work-card">
+            <p class="work-card__meta">Rigid-Body Physics · Aug 2025 – Jun 2026</p>
+            <h2 class="work-card__title"><a href="https://github.com/EMEEEEMMMM/AtlasPhys" target="_blank" rel="noopener">AtlasPhys</a></h2>
+            <p class="work-card__question">Research-oriented rigid-body engine written in Python (GJK/EPA narrow phase, PBD contact handling, impulse solver with separate positional correction) and rewritten in C++ (SAT + XPBD) with real-time force and contact inspection.</p>
+            <p class="work-card__stack">Python · C++ · OpenGL · PyQt6 · ImGui</p>
+            <div class="work-card__links">
+                <a href="/posts/structureoftheengine/">Architecture Pivot</a>
+                <a href="/posts/gjkandepa/">Interactive GJK</a>
+                <a href="https://github.com/EMEEEEMMMM/AtlasPhys" target="_blank" rel="noopener">Source</a>
+            </div>
+        </article>
+
+        <article class="work-card">
+            <p class="work-card__meta">Computer Vision · Oct 2026 – Present</p>
+            <h2 class="work-card__title">Campus 3DGS Capture Platform</h2>
+            <p class="work-card__question">Club CAS project platform (~9k Python + ~9k React/TS LOC): role-scoped capture coordination, Laplacian sharpness and exposure QA on upload, COLMAP pre-solve reconstructability scoring (1–100), block training, PLY merging, and in-browser 3DGS viewing.</p>
+            <p class="work-card__stack">FastAPI · React · TypeScript · COLMAP · 3DGS</p>
+            <div class="work-card__links">
+                <a href="/page/about/">Résumé Details</a>
+            </div>
+        </article>
+
+        <article class="work-card">
+            <p class="work-card__meta">Open Source · Jul 2026 – Oct 2026</p>
+            <h2 class="work-card__title">Reasonix Studio</h2>
+            <p class="work-card__question">Merged upstream contributions to the Electron + Next.js desktop app: a Wallpaper Engine scene runtime (DXT/LZ4 decoding, per-layer audio, layered rendering with bounds checks) and a Markdown LaTeX copy-paste round-trip fix across desktop and terminal clients.</p>
+            <p class="work-card__stack">TypeScript · Electron · Go · Next.js</p>
+            <div class="work-card__links">
+                <a href="/Resume.pdf">Résumé PDF</a>
+            </div>
+        </article>
+    </div>
+
+    {{- partialCached "footer/footer" . -}}
+{{ end }}
