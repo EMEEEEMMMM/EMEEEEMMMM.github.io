@@ -16,7 +16,7 @@ build:
     list: always    # Change to "never" to hide the page from the list
 ---
 
-## The Physical Model
+# The Physical Model
 
 All integration algorithms are derived from Newton's second law of motion. For a particle subjected to a force $F$:
 
@@ -37,7 +37,7 @@ $$
 \right.
 $$
 
-### Explicit Euler
+## Explicit Euler
 
 This is the most intuitive solution, assume the step is $\Delta t$:
 $$
@@ -47,7 +47,7 @@ $$
 
 But it is extremely unreliable since it actually assumes that in a step, the velocity and the acceleration are constant.
 
-### Semi-Implicit Euler
+## Semi-Implicit Euler
 
 This is what I used in my project and it has just a slightly change compare to Explicit Euler, it updates the velocity and uses the new velocity to update the position.
 
@@ -60,7 +60,7 @@ It is much more reliable than the Explicit Euler.
 
 Note: Rk4 and Implicit Euler is not considered here since they much more complicated than the above two methods and in most cases, semi-implicit euler can do its job pretty well.
 
-## The Moment of Inertia Matrix
+# The Moment of Inertia Matrix
 
 In 3D space, the "resistance to rotation" of an object is different for different axis. This cannot be expressed by a constant, but rather as a matrix of 3x3, which completely describes the distribution of mass in all directions. As long as the shape of the object does not collapse, this $I_{body}$ will not change.
 
@@ -142,7 +142,7 @@ $$
 
 > [!NOTE] Note: Replace the $R^{-1}$ by $R^T$ is because calculate $R^T$ is much faster than $R^{-1}$.
 
-## The Angular Acceleration
+# The Angular Acceleration
 
 $$
 \begin{align}
@@ -189,7 +189,7 @@ I^{-1} \tau &= \alpha \\
 \end{align}
 $$
 
-## Summary
+# Summary
 
 So, for each object in every time step, these should be updated by the integrator:
 $$
