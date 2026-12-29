@@ -10,7 +10,7 @@ menu:
             icon: user
 ---
 
-## Background
+# Background
 
 I am **Sheng Chen**, an 11th-grade IBDP Honors student at **Shanghai World Foreign Language Academy (WFLA)** (Class of 2028), studying Higher Level Mathematics, Physics, and Chemistry.
 
@@ -22,7 +22,7 @@ My work sits at the intersection of:
 
 This site serves as both a **Selected Work archive** and a **working research notebook**, where I derive the mathematics behind the systems I build—and record the mistakes, simplifications, and architectural pivots honestly.
 
-## At a Glance
+# At a Glance
 
 | Area | Highlight |
 | :--- | :--- |
@@ -32,13 +32,13 @@ This site serves as both a **Selected Work archive** and a **working research no
 | **Computing** | USACO Bronze Division — Perfect Score (1000/1000), Feb 2026 |
 | **Open Source** | Merged contributions to Reasonix Studio (Wallpaper Engine scene runtime & LaTeX copy-paste round-trip fix) |
 
-## Links
+# Links
 
 - **GitHub:** [github.com/EMEEEEMMMM](https://github.com/EMEEEEMMMM)
 - **Selected Work:** [View Projects](/projects/)
 - **Email:** [shengchen2028@gmail.com](mailto:shengchen2028@gmail.com)
 
-## Résumé
+# Résumé
 
 <p><a href="/Resume.pdf" class="portfolio-btn portfolio-btn--secondary" download>Download Résumé (PDF)</a></p>
 
